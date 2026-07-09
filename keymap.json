@@ -1,0 +1,60 @@
+[
+  // Completion
+  {
+    "context": "Picker > Editor",
+    "bindings": {
+      "enter": "picker::ConfirmCompletion",
+    },
+  },
+  {
+    "context": "Editor && (showing_code_actions || showing_completions)",
+    "bindings": {
+      "tab": "editor::ContextMenuNext",
+      "shift-tab": "editor::ContextMenuPrevious",
+    },
+  },
+  // Search
+  {
+    "context": "(vim_mode == normal || vim_mode == select) && !menu",
+    "bindings": {
+      "space f f": "file_finder::Toggle",
+    },
+    "unbind": {
+      "space f": "file_finder::Toggle",
+    },
+  },
+  {
+    "context": "(vim_mode == normal || vim_mode == select) && !menu",
+    "bindings": {
+      "space f g": "pane::DeploySearch",
+    },
+  },
+  // Spawn terminal
+  {
+    "bindings": {
+      "cmd-t": "workspace::NewCenterTerminal",
+    },
+  },
+  // Project panel
+  {
+    "context": "Editor && vim_mode == normal",
+    "bindings": {
+      "space e": "project_panel::Toggle",
+      "space c a": "editor::ToggleCodeActions",
+    },
+  },
+  {
+    "context": "ProjectPanel && not_editing",
+    "bindings": {
+      "a": "project_panel::NewFile",
+      "shift-a": "project_panel::NewDirectory",
+      "d": "project_panel::Delete",
+      "r": "project_panel::Rename",
+      "y": "project_panel::Copy",
+      "p": "project_panel::Paste",
+      "u": "project_panel::Undo",
+      "shift-u": "project_panel::Redo",
+      "q": "project_panel::Toggle",
+    },
+  },
+]
